@@ -92,3 +92,50 @@ $('#missions').onclick=()=>{show('<h2>Misiones</h2>'+lessons.map(([title],j)=>'<
 const setup='#!/usr/bin/env pybricks-micropython\nfrom pybricks.ev3devices import Motor\nfrom pybricks.parameters import Port\nfrom pybricks.robotics import DriveBase\nrobot = DriveBase(Motor(Port.B), Motor(Port.C), 56, 114)\n'
 $('#guide').onclick=()=>show('<h2>Guía Python</h2><p>El editor admite estas instrucciones de Pybricks para EV3, con números enteros y comentarios que empiezan por #.</p><pre>robot.straight(100)  # 10 cm adelante\nrobot.straight(-50)  # 5 cm atrás\nrobot.turn(90)       # derecha\nrobot.turn(-90)      # izquierda</pre><p>Un bucle repite las instrucciones con cuatro espacios de sangría. Prueba a cambiar el 2 por un 4.</p><pre>for i in range(2):\n    robot.straight(100)\n    robot.turn(90)</pre><p>Admite de 1 a 9 repeticiones y hasta 20 movimientos. Para completar cada misión sigue los pasos en el orden indicado.</p><b>Configuración automática</b><p>Motor izquierdo B, derecho C, ruedas de 56 mm y separación entre centros de 114 mm.</p><pre>'+setup+'</pre><p><a href="https://docs.pybricks.com/en/v2.0/robotics.html" target="_blank">Documentación de Pybricks</a></p>')
 load(0)
+const bytes=new TextEncoder(),hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('')
+async function upload(secret,source,signal){
+ const hash=s=>crypto.subtle.digest('SHA-256',bytes.encode(s))
+ const topic='https://ntfy.sh/ev3-'+hex(await hash('topic'+secret)).slice(0,32)
+ const key=await crypto.subtle.importKey('raw',await hash(secret),'AES-GCM',false,['encrypt','decrypt'])
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:bytes.encode('code')},key,bytes.encode(source))
+ const response=await fetch(topic,{method:'POST',signal,body:btoa(String.fromCharCode(...iv,...new Uint8Array(data)))})
+ if(!response.ok)throw Error('No se pudo enviar. Comprueba internet.')
+ for(let i=0;i<10;i++){
+ await new Promise(resolve=>setTimeout(resolve,1500))
+ const result=await fetch(topic+'-ack/json?poll=1&since=1m',{signal,cache:'no-store'})
+ if(!result.ok)break
+ for(const line of (await result.text()).trim().split('\n')){
+ if(!line)continue
+ let answer
+ try{
+ const b=Uint8Array.from(atob(JSON.parse(line).message),c=>c.charCodeAt(0))
+ answer=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:iv},key,b.slice(12))
+ }catch{continue}
+ if(new TextDecoder().decode(answer)==='ok')return
+ throw Error('El portátil no pudo guardar el archivo. Revisa el cable y reinicia el puente.')
+ }}
+ throw Error('Sin confirmación. Comprueba la clave, el puente y el archivo en el EV3.')
+}
+$('#send').onclick=()=>{
+ show('<h2>Enviar al EV3</h2><p>Conecta el EV3 al portátil por USB y abre el <a href="https://github.com/leowegner/robolab-ev3#readme" target="_blank">puente de clase</a>. Escribe aquí la clave que muestra el portátil.</p><input aria-label="Clave de clase" placeholder="Clave de clase" autocapitalize="off" spellcheck="false"><p>Se envía el ejercicio cifrado por ntfy.sh y se reemplaza RoboLab/main.py. Los comentarios se omiten en el robot. Espera tu turno antes de enviar.</p><button id="submit">Subir programa</button><p role="status" id="feedback"></p><a id="download" download="main.py">Descargar main.py</a>')
+ const input=$('input'),btn=$('#submit'),out=$('#feedback')
+ input.value=sessionStorage.ev3key||''
+ const file=URL.createObjectURL(new Blob([setup,edit.value,'\n'],{type:'text/plain'}))
+ $('#download').href=file
+ modal.onclose=()=>{URL.revokeObjectURL(file);modal.onclose=null}
+ btn.onclick=async()=>{
+ const secret=input.value.trim().toLowerCase()
+ if(!/^[a-f0-9]{20}$/.test(secret)){out.textContent='La clave tiene 20 caracteres.';return}
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000)
+ try{
+ parse()
+ if(bytes.encode(edit.value).length>2800)throw Error('Acorta el programa a 2800 bytes.')
+ btn.disabled=true;out.textContent='Esperando confirmación del portátil…'
+ await upload(secret,edit.value,controller.signal)
+ sessionStorage.ev3key=secret
+ out.textContent='Guardado. En el EV3 abre File Browser → RoboLab → main.py y pulsa el botón central.'
+ }catch(e){out.textContent=e.name==='AbortError'?'Sin confirmación. Revisa el EV3.':e.message}
+ finally{clearTimeout(timer);btn.disabled=false}
+ }
+}

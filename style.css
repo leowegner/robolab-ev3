@@ -30,3 +30,9 @@ details{margin:24px 0 48px;background:#fff6dc;border:1px solid #f1dfab;border-ra
 dialog{color:inherit;width:min(540px,95vw);padding:26px;border:0;border-radius:20px}dialog::backdrop{background:#14213588}#close{float:right;font-size:28px}#content button{width:100%;justify-content:start;margin:5px 0;background:#eff5f5}dialog pre{position:static;background:#192338;padding:12px;font-size:13px;overflow:auto;border-radius:10px}
 @media(max-width:950px){nav,main{width:94%}nav{gap:6px}strong{margin-right:5px}.workspace{gap:14px}footer{padding:10px}#run{padding:0 14px}textarea,pre{padding-left:38px;font-size:14px}#lines{padding-left:10px}}
 @media(max-width:740px){.workspace{grid-template-columns:1fr}nav{flex-wrap:wrap;height:auto;padding:10px 0}.progress{order:-1}strong{order:-2;margin-right:15%}section{margin-top:24px}h1{font-size:30px}.area{height:210px}.field{height:245px}h2{height:54px}.actions{gap:3px}#goal{font-size:17px}}
+input{font:16px Mono;padding:12px;border:1px solid #abb5c0;border-radius:8px;width:100%}#content #submit{background:#d64332;color:white;justify-content:center}a{color:#17659c}
+@media(max-width:1020px){nav button{padding:0 8px;font-size:14px}nav{gap:4px}strong{margin-right:0;font-size:24px}#bars i{width:15px}}
+@media(max-width:800px){nav{flex-wrap:wrap;height:auto;padding:8px 0}strong{order:-2;margin-right:25%}.progress{order:-1}}
+@media(max-width:480px){nav button svg{display:none}nav button{font-size:13px;padding:0 6px}strong{margin-right:0}}
+@media(min-width:741px) and (max-width:800px){nav{height:76px;flex-wrap:nowrap}strong,.progress{order:0}strong{margin-right:0}nav button{gap:5px;padding:0 6px}}
+@media(max-width:740px){nav{display:grid;grid-template-columns:repeat(3,1fr)}strong{grid-column:span 2;margin:0}nav button{white-space:nowrap}}
