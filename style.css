@@ -1,0 +1,32 @@
+@font-face{font-family:Nunito;src:url(nunito-sans-latin-wght-normal.woff2)}@font-face{font-family:Mono;src:url(jetbrains-mono-latin-wght-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#f8f8f5;color:#202b40;font:17px Nunito,sans-serif}
+header{background:white;border-bottom:1px solid #dedfdf}
+nav,main{width:min(1120px,91%);margin:auto}
+nav,strong,button,section,.actions,h2,footer,small,summary,i{display:flex;align-items:center;gap:10px}
+nav{height:82px;gap:24px}strong{font-size:28px;letter-spacing:-1.3px;font-weight:950;margin-right:28px}
+button,summary{cursor:pointer;font:800 16px Nunito;color:inherit;border:none;background:none;min-height:46px;justify-content:center;border-radius:12px;padding:0 14px}
+button:hover,summary:hover{background:#8797aa20}button:active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:default}
+#missions{color:#ce392b;background:#ffede9}
+.progress{margin-left:auto;font-size:14px}#bars{display:flex;gap:4px;margin-top:6px}#bars i{background:#e5e9ec;width:21px;height:7px;border-radius:5px}
+section,footer{justify-content:space-between}section{margin-top:42px}
+label{color:#d24432;font-size:14px;letter-spacing:1.6px;font-weight:900}h1{font-size:clamp(34px,4vw,48px);letter-spacing:-1.6px;line-height:1.15;margin:7px 0}
+.actions button,#rewind{background:white;border:1px solid #dadedf;width:46px;padding:0;box-shadow:0 2px 2px #17233309}
+#goal{margin:4px 0 28px;color:#465367;font-size:19px}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+article{min-width:0;background:white;box-shadow:0 3px 6px #1521380a,0 0 0 1px #16213417;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+h2{font-size:19px;margin:0;height:65px;padding:0 23px;font-weight:850}small{margin-left:auto;font:14px Mono;background:#eef2f5;border-radius:7px;padding:5px 9px}
+small span,#status:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#20ac80;flex:none}
+.field,.area{height:clamp(290px,36vh,390px);position:relative}
+.field{background-color:#e6f6f1;background-image:linear-gradient(#72b4a32b 1px,transparent 1px),linear-gradient(90deg,#72b4a32b 1px,transparent 1px);background-size:32px 32px;background-position:center}
+text{text-anchor:middle;fill:#396e67;font:bold 15px Nunito;letter-spacing:1px}
+footer{padding:12px 20px;min-height:82px;flex:1}
+#status{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+#status.error:before{background:#ff5644}
+.editor{background:#192338;color:white}.editor h2,.editor footer{background:#212e45}.editor small{background:#344159;color:#d4deed}.editor i{color:#ff826b}
+.area{overflow:hidden}textarea,pre{font:16px/1.95 Mono;tab-size:4;white-space:pre;margin:0;padding:20px 18px 30px 60px;position:absolute;inset:0;border:none;overflow:auto;background:none;color:#f5f7fc;resize:none}
+textarea{color:transparent;caret-color:white;outline-offset:-3px}pre{overflow:hidden}#lines{padding-left:22px;color:#7889a5}em{color:#92a6bd;font-style:normal}u{text-decoration:none;color:#73d8ed}mark{color:#ffc06d;background:none}
+#run{color:white;background:#ed4c39;padding:0 25px;height:50px;box-shadow:0 3px #bc3429}#run:hover{background:#db402d}#reset{color:#d8e1ef;padding:0 5px}
+details{margin:24px 0 48px;background:#fff6dc;border:1px solid #f1dfab;border-radius:15px}summary{justify-content:start;padding:9px 22px;gap:13px}summary::-webkit-details-marker{display:none}summary i{color:#b97b00}summary:after{content:'⌄';margin-left:auto;font-size:24px;line-height:1;transform:translateY(-4px)}details[open] summary:after{transform:rotate(180deg)}details p{margin:0 24px 22px}
+dialog{color:inherit;width:min(540px,95vw);padding:26px;border:0;border-radius:20px}dialog::backdrop{background:#14213588}#close{float:right;font-size:28px}#content button{width:100%;justify-content:start;margin:5px 0;background:#eff5f5}dialog pre{position:static;background:#192338;padding:12px;font-size:13px;overflow:auto;border-radius:10px}
+@media(max-width:950px){nav,main{width:94%}nav{gap:6px}strong{margin-right:5px}.workspace{gap:14px}footer{padding:10px}#run{padding:0 14px}textarea,pre{padding-left:38px;font-size:14px}#lines{padding-left:10px}}
+@media(max-width:740px){.workspace{grid-template-columns:1fr}nav{flex-wrap:wrap;height:auto;padding:10px 0}.progress{order:-1}strong{order:-2;margin-right:15%}section{margin-top:24px}h1{font-size:30px}.area{height:210px}.field{height:245px}h2{height:54px}.actions{gap:3px}#goal{font-size:17px}}
