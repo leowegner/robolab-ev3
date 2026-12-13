@@ -4,7 +4,7 @@
 
 ## Preparar el portátil del profesor
 
-Necesitas un EV3 arrancado con la [microSD de EV3 MicroPython](https://docs.pybricks.com/en/v2.0/startbrick.html), Python 3.11 o posterior en el portátil e internet en ambos dispositivos de clase (iPad y portátil). El firmware original de LEGO por sí solo no ejecuta estos programas. Conecta el motor izquierdo a B y el derecho a C. El modelo usa ruedas de 56 mm y 114 mm entre centros.
+Necesitas un EV3 arrancado con la [microSD de EV3 MicroPython](https://docs.pybricks.com/en/v2.0/start_ev3.html), Python 3.11 o posterior en el portátil e internet en ambos dispositivos de clase (iPad y portátil). El firmware original de LEGO por sí solo no ejecuta estos programas. Conecta el motor izquierdo a B y el derecho a C. El modelo usa ruedas de 56 mm y 114 mm entre centros.
 
 1. Conecta el puerto USB del EV3 al portátil mediante un cable de datos. El EV3 debe aparecer como interfaz de red. Consulta [las instrucciones de red de ev3dev](https://www.ev3dev.org/docs/networking/) si no lo detecta.
 2. [Descarga el proyecto](https://github.com/leowegner/robolab-ev3/archive/refs/heads/main.zip), descomprime el ZIP y abre una terminal en la carpeta que contiene puente.py.

@@ -118,7 +118,7 @@ async function upload(secret,source,signal){
  throw Error('Sin confirmación. Comprueba la clave, el puente y el archivo en el EV3.')
 }
 $('#send').onclick=()=>{
- show('<h2>Enviar al EV3</h2><p>Conecta el EV3 al portátil por USB y abre el <a href="https://github.com/leowegner/robolab-ev3#readme" target="_blank">puente de clase</a>. Escribe aquí la clave que muestra el portátil.</p><input aria-label="Clave de clase" placeholder="Clave de clase" autocapitalize="off" spellcheck="false"><p>Se envía el ejercicio cifrado por ntfy.sh y se reemplaza RoboLab/main.py. Los comentarios se omiten en el robot. Espera tu turno antes de enviar.</p><button id="submit">Subir programa</button><p role="status" id="feedback"></p><a id="download" download="main.py">Descargar main.py</a>')
+ show('<h2>Enviar al EV3</h2><p>Arranca el EV3 con la <a href="https://docs.pybricks.com/en/v2.0/start_ev3.html" target="_blank">microSD de MicroPython</a>, conéctalo al portátil por USB y abre el <a href="https://github.com/leowegner/robolab-ev3#readme" target="_blank">puente de clase</a>. Escribe aquí la clave que muestra el portátil.</p><input aria-label="Clave de clase" placeholder="Clave de clase" autocapitalize="off" spellcheck="false"><p>Se envía el ejercicio cifrado por ntfy.sh y se reemplaza RoboLab/main.py. Los comentarios se omiten en el robot. Espera tu turno antes de enviar.</p><button id="submit">Subir programa</button><p role="status" id="feedback"></p><a id="download" download="main.py">Descargar main.py</a>')
  const input=$('input'),btn=$('#submit'),out=$('#feedback')
  input.value=sessionStorage.ev3key||''
  const file=URL.createObjectURL(new Blob([setup,edit.value,'\n'],{type:'text/plain'}))
