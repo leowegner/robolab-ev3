@@ -36,3 +36,5 @@ input{font:16px Mono;padding:12px;border:1px solid #abb5c0;border-radius:8px;wid
 @media(max-width:480px){nav button svg{display:none}nav button{font-size:13px;padding:0 6px}strong{margin-right:0}}
 @media(min-width:741px) and (max-width:800px){nav{height:76px;flex-wrap:nowrap}strong,.progress{order:0}strong{margin-right:0}nav button{gap:5px;padding:0 6px}}
 @media(max-width:740px){nav{display:grid;grid-template-columns:repeat(3,1fr)}strong{grid-column:span 2;margin:0}nav button{white-space:nowrap}}
+.season{display:flex;align-items:center;gap:14px;background:#103e39;color:white;padding:13px 20px;margin-top:22px;border-radius:14px;text-decoration:none;font-weight:700;font-size:16px}.season b{color:#c3fa87;letter-spacing:1px;font-size:14px}.season span{margin-left:auto;font-size:22px}.season+section{margin-top:22px}
+@media(max-width:500px){.season{font-size:13px;padding:12px;gap:8px}.season b{font-size:12px}}

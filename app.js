@@ -48,23 +48,6 @@ edit.oninput=()=>{stop();paint();localStorage['ev3code'+n]=edit.value}
 $('#prev').onclick=()=>load(n-1);$('#next').onclick=()=>load(n+1)
 $('#reset').onclick=()=>{edit.value=lessons[n][3];edit.oninput()}
 $('#rewind').onclick=stop
-function parse(){
- let cmds=[],body=[],count=0
- function flush(){if(count&&!body.length)throw Error('Añade una instrucción con sangría al bucle.');while(count>0){cmds.push(...body);count--}body=[]}
- edit.value.split('\n').forEach((raw,i)=>{
- const l=raw.split('#')[0].trimEnd()
- if(!l)return
- if(!/^\s/.test(l))flush()
- const loop=l.match(/^for i in range\(([1-9])\):$/)
- if(loop){count=+loop[1];return}
- const m=l.match(/^( *)(?:robot\.)(straight|turn)\((-?(?:0|[1-9]\d{0,2}))\)$/)
- if(!m||m[1].length!==(count?4:0))throw Error('Revisa la línea '+(i+1)+' y su sangría. Consulta la guía.')
- ;(count?body:cmds).push(m[2]==='turn'?m[3]:+m[3])
- })
- flush()
- if(!cmds.length||cmds.length>20)throw Error('Escribe entre 1 y 20 movimientos.')
- return cmds
-}
 $('#run').onclick=()=>{
  stop()
  let cmds
@@ -89,7 +72,7 @@ $('#run').onclick=()=>{
 function show(html){$('#content').innerHTML=html;modal.showModal()}
 $('#close').onclick=()=>modal.close()
 $('#missions').onclick=()=>{show('<h2>Misiones</h2>'+lessons.map(([title],j)=>'<button>0'+(j+1)+' · '+title+(done.includes(j)?' ✓':'')+'</button>').join(''));document.querySelectorAll('#content button').forEach((b,j)=>b.onclick=()=>load(j))}
-const setup='#!/usr/bin/env pybricks-micropython\nfrom pybricks.ev3devices import Motor\nfrom pybricks.parameters import Port\nfrom pybricks.robotics import DriveBase\nrobot = DriveBase(Motor(Port.B), Motor(Port.C), 56, 114)\n'
+
 $('#guide').onclick=()=>show('<h2>Guía Python</h2><p>El editor admite estas instrucciones de Pybricks para EV3, con números enteros y comentarios que empiezan por #.</p><pre>robot.straight(100)  # 10 cm adelante\nrobot.straight(-50)  # 5 cm atrás\nrobot.turn(90)       # derecha\nrobot.turn(-90)      # izquierda</pre><p>Un bucle repite las instrucciones con cuatro espacios de sangría. Prueba a cambiar el 2 por un 4.</p><pre>for i in range(2):\n    robot.straight(100)\n    robot.turn(90)</pre><p>Admite de 1 a 9 repeticiones y hasta 20 movimientos. Para completar cada misión sigue los pasos en el orden indicado.</p><b>Configuración automática</b><p>Motor izquierdo B, derecho C, ruedas de 56 mm y separación entre centros de 114 mm.</p><pre>'+setup+'</pre><p><a href="https://docs.pybricks.com/en/v2.0/robotics.html" target="_blank">Documentación de Pybricks</a></p>')
 load(0)
 const bytes=new TextEncoder(),hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('')

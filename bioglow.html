@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIOGLOW · RoboLab</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="bio.css">
+<header><nav><a href="./">← RoboLab</a><b>FLL Challenge · Founders Edition</b><a href="https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltc9835809a0db85e5/6a6afa3055cfcb942a9b95b6/fll-founders-challenge-bioglow-RGR.pdf#page=8" target="_blank">Reglamento ↗</a></nav></header>
+<main>
+<section><div><label>ENTRENAMIENTO · 2026/27</label><h1>BIOGLOW</h1></div>
+<div class="clock"><output id="time">02:30</output><button id="start">Iniciar ronda</button><button id="again" aria-label="Reiniciar reloj">↺</button></div></section>
+<div class="plan">
+<article class="board"><h2>Plan de salida<select id="side" aria-label="Zona de salida"><option>Izquierda</option><option>Derecha</option></select></h2>
+<svg id="map" viewBox="0 0 2362 1143" role="img" aria-label="Mesa esquemática de BIOGLOW con misiones y recorrido">
+<defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M0 100V0H100" fill="none" stroke="#548477" stroke-width="3"/></pattern></defs>
+<rect width="2362" height="1143" fill="#163f39"/>
+<path d="M171 1143V661A482 482 0 0 1 653 1143M2191 1143V661A482 482 0 0 0 1709 1143" fill="#5c9081"/>
+<rect width="2362" height="1143" fill="url(#grid)"/>
+<path d="M85 0V1143M2277 0V1143" stroke="#102c2c" stroke-width="171"/>
+<g id="pins"></g>
+<path id="trail" fill="none" stroke="#ffb356" stroke-linecap="round" stroke-width="15" stroke-dasharray="24 24"/>
+<g id="ev"><rect x="-68" y="-62" width="136" height="124" rx="20" fill="#fff"/><path d="M-23 -40L44 0 -23 40Z" fill="#df4837"/><path d="M-48 -64H48M-48 64H48" stroke="#091928" stroke-width="32"/></g>
+</svg>
+<div class="info"><select id="target" aria-label="Misión objetivo"></select><p id="distance"></p>
+<small>Cuadrícula de 100 mm · Mesa de 2362 × 1143 mm. Posiciones aproximadas. El recorrido ideal ignora obstáculos, accesorios y deslizamiento.</small></div>
+</article>
+<article class="editor"><h2>Python <select id="slot" aria-label="Programa"><option>Salida 1</option><option>Salida 2</option><option>Salida 3</option><option>Salida 4</option></select></h2>
+<div class="area"><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Programa Python"></textarea></div>
+<div id="msg" role="status"></div>
+<footer><a id="save" download="main.py">Descargar .py</a><button id="run">▶ Simular</button></footer></article>
+</div>
+<details open><summary>Distribución de las misiones intercambiables</summary><div id="docks"></div><p>Elige dónde colocar las misiones 13, 14 y 15. Al mover una, se intercambia con la que había en ese soporte.</p></details>
+<details><summary>Práctica de precisión sin sensores</summary><p>Elige una misión y calcula el primer giro y la distancia. Usa <code>robot.turn(90)</code> para girar a la derecha y <code>robot.straight(200)</code> para avanzar 200 mm. Un valor negativo invierte el sentido. El editor admite hasta 20 movimientos, con enteros de hasta tres cifras.</p><p>El origen es la esquina inferior izquierda de la mesa. Cada salida comienza a 180 mm del borde inferior y a 400 mm del lateral, mirando hacia el centro. Mide desde el centro del eje y resta el alcance del accesorio. Divide los tramos mayores de 999 mm.</p><p>Repite cinco veces desde una guía fija. Anota el error lateral y longitudinal de cada intento. Compara la media y la dispersión antes de cambiar el programa. Cronometra la ronda real incluyendo cambios de accesorio.</p><p>La descarga requiere EV3 MicroPython, motores B y C, ruedas de 56 mm y vía de 114 mm. El reloj es independiente de la simulación.</p></details>
+</main><script src="python.js"></script><script src="bio.js"></script></html>
